@@ -1,0 +1,43 @@
+{% extends "navbar.html" %}
+
+{% block conteudo %}
+    <h1 class="my-4">Perfil de {{ usuario.nome_usuario }}</h1>
+
+{% if form %}
+    <!-- Caixa para subir fotos bem estruturada -->
+    <div class="card p-4 my-4 shadow-sm" style="max-width: 500px;">
+        <h5 class="card-title text-muted">Compartilhar uma nova inspiração</h5>
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.csrf_token }} <!-- CORRIGIDO AQUI -->
+
+            <div class="mb-3 mt-3">
+                {{ form.foto(class="form-control") }}
+            </div>
+
+            {{ form.botao_confirmacao(class="btn btn-danger w-100 fw-bold") }}
+        </form>
+    </div>
+{% endif %}
+
+<hr>
+
+<h3 class="mb-3">Publicações</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for foto in usuario.posts %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                    <img src="{{ url_for('static', filename='fotos_user/' + foto.imagem) }}" class="card-img-top" alt="Post do usuário" style="object-fit: cover; height: 300px;">
+                <div class="card-footer bg-transparent text-muted small text-end">
+                    Criado em: {{ foto.data_criacao.strftime('%d/%m/%Y') }}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12 text-center text-muted py-4">
+            <p><i class="bi bi-camera shadow-sm" style="font-size: 2rem;"></i></p>
+            <p>Nenhuma publicação ainda.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

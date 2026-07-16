@@ -1,0 +1,60 @@
+body {
+    background: linear-gradient(135deg, #0d6efd, #6f42c1);
+    min-height: 100vh;
+    margin: 0; /* Garante que não fiquem bordas brancas nas laterais da tela */
+}
+
+.card-login {
+    width: 100%;
+    max-width: 450px;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+}
+
+.card-header {
+    background: transparent;
+    border: none;
+    padding-top: 25px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    font-size: 35px;
+}
+
+.form-control {
+    border-radius: 10px;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.toggle-link {
+    cursor: pointer;
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.toggle-link:hover {
+    text-decoration: underline;
+}
+
+#cadastroForm {
+    display: none;
+}
+
+.card-body {
+    padding: 35px;
+}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-danger" href="{{ url_for('homepage') }}">
+       <i class="bi bi-pinterest me-1"></i>Fake Pinterest
+    </a>
+
+    <!-- Botão Hamburguer para Celular -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Colapsável Único -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Lado Esquerdo da Navbar (Links de Navegação) -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('homepage') }}">Página principal</a>
+        </li>
+        <!-- O link do Feed só aparece se o usuário estiver logado -->
+        {% if current_user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('feed') }}">Feed de postagens</a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <!-- Lado Direito da Navbar (Controle de Conta) -->
+      <ul class="navbar-nav ms-auto">
+        {% if current_user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-light" href="{{ url_for('perfil', id_usuario=current_user.id) }}">
+              <i class="bi bi-person-circle me-1"></i>Olá, {{ current_user.nome_usuario }}
+            </a>
+          </li>
+          <li class="nav-item ms-2">
+            <a class="btn btn-outline-light btn-sm mt-1" href="{{ url_for('logout') }}">Sair</a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="btn btn-danger btn-sm mt-1 px-3 fw-bold" href="{{ url_for('login_criar') }}">Login | Criar conta</a>
+          </li>
+        {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Container Principal do Conteúdo -->
+<div class="container mt-4">
+    {% block conteudo %}
+    {% endblock %}
+</div>
+{% endblock %}

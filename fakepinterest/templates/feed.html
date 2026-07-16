@@ -1,0 +1,30 @@
+{% extends "navbar.html" %}
+
+{% block conteudo %}
+
+<h1 class="my-4">Feed de Inspirações</h1>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for foto in fotos %}
+        <div class="col">
+            <!-- O link agora envolve o card de forma limpa e usa a variável correta (foto) -->
+            <a href="{{ url_for('perfil', id_usuario=foto.usuario.id) }}" class="text-decoration-none text-dark">
+                <div class="card h-100 shadow-sm card-hover">
+                    <img src="{{ url_for('static', filename='fotos_user/' + foto.imagem) }}" class="card-img-top" alt="Post do usuário" style="object-fit: cover; height: 300px;">
+                    <div class="card-body">
+                        <p class="card-text mb-0"><strong>@{{ foto.usuario.nome_usuario }}</strong></p>
+                    </div>
+                    <div class="card-footer bg-transparent text-muted small text-end">
+                        Criado em: {{ foto.data_criacao.strftime('%d/%m/%Y') }}
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% else %}
+        <div class="col-12 text-center text-muted py-5">
+            <p>Nenhuma publicação encontrada no momento.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
